@@ -13,7 +13,7 @@ Steem-tx is a solution to such cases when the other libraries are not working.
 ## Installation
 
 ```bash
-npm install steem-tx --save
+npm install @steempro/steem-tx-js --save
 ```
 
 ## Usage
