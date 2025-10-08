@@ -5,7 +5,6 @@ export const config = {
     'https://api.justyy.com',
     'https://steemd.steemworld.org',
     'https://api.steem.fans',
-    'https://api.dlike.io',
     'https://steemapi.boylikegirl.club',
     'https://api.pennsif.net'
 
@@ -14,5 +13,6 @@ export const config = {
   address_prefix: 'STM',
   axiosAdapter: null,
   timeout: 5, // 5 seconds
-  retry: 5 // consecutive retries on one call
+  retry: 5, // consecutive retries on one call
+  healthcheckInterval: 30_000
 }

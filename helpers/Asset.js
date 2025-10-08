@@ -24,7 +24,7 @@ export class Asset {
    * @param symbol Symbol to use when created from number. Will also be used to validate
    *               the asset, throws if the passed value has a different symbol than this.
    */
-  static from(value, symbol = null) {
+  static from (value, symbol = null) {
     if (value instanceof Asset) {
       if (symbol && value.symbol !== symbol) {
         throw new Error(
@@ -32,9 +32,9 @@ export class Asset {
         )
       }
       return value
-    } else if (typeof value === "number" && Number.isFinite(value)) {
-      return new Asset(value, symbol || "STEEM")
-    } else if (typeof value === "string") {
+    } else if (typeof value === 'number' && Number.isFinite(value)) {
+      return new Asset(value, symbol || 'STEEM')
+    } else if (typeof value === 'string') {
       return Asset.fromString(value, symbol)
     } else {
       throw new Error(`Invalid asset '${String(value)}'`)
@@ -49,14 +49,14 @@ export class Asset {
   }
 
   /** Return asset precision. */
-  getPrecision() {
+  getPrecision () {
     switch (this.symbol) {
       case "TESTS":
       case "TBD":
       case "STEEM":
       case "SBD":
         return 3
-      case "VESTS":
+      case 'VESTS':
         return 6
     }
   }
@@ -66,7 +66,7 @@ export class Asset {
     return `${this.amount.toFixed(this.getPrecision())} ${this.symbol}`
   }
 
-  toJSON() {
+  toJSON () {
     return this.toString()
   }
 }

@@ -15,7 +15,7 @@ export function validateUsername (username: string): null | string
  *     op.transfer_to_vesting
  *   ]
  * )
- * call('condenser_api.get_account_history', ['mahdiyari', -1, 1, ...filter])
+ * call('condenser_api.get_account_history', ['faisalamin', -1, 1, ...filter])
  *  .then(res => console.log(res))
  */
 export function makeBitMaskFilter (allowedOperations: number[]): any[]

@@ -2,6 +2,7 @@ import { PrivateKey as PK } from './helpers/PrivateKey'
 import { PublicKey as PubK } from './helpers/PublicKey'
 import { Signature as Sig } from './helpers/Signature'
 import { Memo as MemoType } from './helpers/memo'
+import {buildWitnessSetProperties, makeBitMaskFilter, validateUsername, operations } from './helpers/utils'
 
 declare module 'steem-tx'
 
@@ -9,8 +10,25 @@ export class PrivateKey extends PK {}
 export class PublicKey extends PubK {}
 export class Signature extends Sig {}
 
-/** Transaction for steem blockchain */
+/** Transaction for Steem blockchain */
 export class Transaction {
+  transaction: {
+    expiration: string,
+    extensions: any[],
+    operations: any[],
+    ref_block_num: number,
+    ref_block_prefix: number
+  }
+
+  signedTransaction: {
+    expiration: string,
+    extensions: any[],
+    operations: any[],
+    ref_block_num: number,
+    ref_block_prefix: number
+    signatures: string[]
+  } | undefined
+
   constructor(trx?: object)
 
   /** Broadcast the signed transaction.
@@ -79,6 +97,7 @@ export const config: {
   axiosAdapter: null | 'xhr' | 'http' | any,
   timeout: number
   retry: number
+  healthcheckInterval: number
 }
 
 /**
@@ -91,3 +110,10 @@ export const config: {
 export function call(method: string, params?: any[] | object, timeout?: number, retry?: number): Promise<any>
 
 export const Memo: MemoType
+
+export const utils = {
+  makeBitMaskFilter,
+  validateUsername,
+  operations,
+  buildWitnessSetProperties
+}
