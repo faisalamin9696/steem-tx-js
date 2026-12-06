@@ -401,14 +401,14 @@ OperationSerializers.escrow_release = OperationDataSerializer(29, [
 OperationSerializers.escrow_transfer = OperationDataSerializer(27, [
   ['from', StringSerializer],
   ['to', StringSerializer],
-  ['agent', StringSerializer],
-  ['escrow_id', UInt32Serializer],
   ['sbd_amount', AssetSerializer],
   ['steem_amount', AssetSerializer],
+  ['escrow_id', UInt32Serializer],
+  ['agent', StringSerializer],
   ['fee', AssetSerializer],
+  ['json_meta', StringSerializer],
   ['ratification_deadline', DateSerializer],
-  ['escrow_expiration', DateSerializer],
-  ['json_meta', StringSerializer]
+  ['escrow_expiration', DateSerializer]
 ])
 
 OperationSerializers.feed_publish = OperationDataSerializer(7, [
